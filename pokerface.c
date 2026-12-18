@@ -64,7 +64,11 @@ typedef struct {
   card_t deck[52];
 } deck_t;
 
-typedef uint16_t hand_t;
+typedef uint16_t hole_t;
+typedef union {
+  card_t cs[5];
+  uint64_t h;
+} hand_t;
 
 inline bool
 card_hearts_p (card_t c)
@@ -109,7 +113,7 @@ card_invalid_p (card_t c)
   return v == 0x0 || v == 0x1 || v == 0xb || v > 0xf;
 }
 
-hand_t
+hole_t
 make_hand (card_t c1, card_t c2)
 {
   if (c1 < c2)
@@ -119,13 +123,13 @@ make_hand (card_t c1, card_t c2)
 }
 
 inline card_t
-hand_card1 (hand_t h)
+hand_card1 (hole_t h)
 {
   return h >> 0x8;
 }
 
 inline card_t
-hand_card2 (hand_t h)
+hand_card2 (hole_t h)
 {
   return h & 0xf;
 }
@@ -177,7 +181,7 @@ parse_card (char *s)
   return make_card (r, st);
 }
 
-hand_t
+hole_t
 parse_hand (char *s)
 {
   if (strlen (s) != 4)
@@ -206,55 +210,55 @@ random_card (void)
 }
 
 bool
-royal_flush_p (hand_t h, card_t *cs, size_t n)
+royal_flush_p (hole_t h, card_t *cs, size_t n)
 {
 
 }
 
 bool
-straight_flush_p (hand_t h, card_t *cs, size_t n)
+straight_flush_p (hole_t h, card_t *cs, size_t n)
 {
 
 }
 
 bool
-four_of_a_kind_p (hand_t h, card_t *cs, size_t n)
+four_of_a_kind_p (hole_t h, card_t *cs, size_t n)
 {
 
 }
 
 bool
-full_house_p (hand_t h, card_t *cs, size_t n)
+full_house_p (hole_t h, card_t *cs, size_t n)
 {
 
 }
 
 bool
-flush_p (hand_t h, card_t *cs, size_t n)
+flush_p (hole_t h, card_t *cs, size_t n)
 {
 
 }
 
 bool
-straight_p (hand_t h, card_t *cs, size_t n)
+straight_p (hole_t h, card_t *cs, size_t n)
 {
 
 }
 
 bool
-three_of_a_kind_p (hand_t h, card_t *cs, size_t n)
+three_of_a_kind_p (hole_t h, card_t *cs, size_t n)
 {
 
 }
 
 bool
-two_pair_p (hand_t h, card_t *cs, size_t n)
+two_pair_p (hole_t h, card_t *cs, size_t n)
 {
 
 }
 
 bool
-pair_p (hand_t h, card_t *cs, size_t n)
+pair_p (hole_t h, card_t *cs, size_t n)
 {
 
 }
@@ -262,7 +266,7 @@ pair_p (hand_t h, card_t *cs, size_t n)
 // Compares two hands and returns 1, if hand2 is better than hand1,
 // 0 if they are the same and -1 otherwise.
 int
-compare (hand_t h1, hand_t h2, card_t *cs, size_t n)
+compare (hole_t h1, hole_t h2, card_t *cs, size_t n)
 {
 
 }
@@ -270,7 +274,7 @@ compare (hand_t h1, hand_t h2, card_t *cs, size_t n)
 // Evaluate hand
 // The magic happens here
 void
-evaluate (hand_t h)
+evaluate (hole_t h)
 {
   // hand h is your hand, and you are playing against one other player
   // Get 5 cards randomly for the table and another playerson a loop.
@@ -293,7 +297,7 @@ main (int argc, char *argv[])
     }
 
   setlocale (LC_ALL, "");
-  hand_t h = parse_hand (argv[1]);
+  hole_t h = parse_hand (argv[1]);
 
   wprintf ( L"%lc\n", USUIT_H);
   return 0;
